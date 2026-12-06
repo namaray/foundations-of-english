@@ -23,3 +23,8 @@ pnpm-debug.log*
 # local tooling
 .claude/
 .vercel
+
+# source books and documents: never commit
+*.pdf
+*.epub
+*.docx
