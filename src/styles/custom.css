@@ -188,7 +188,7 @@ body {
 	text-align: center;
 }
 
-/* ---------- Diagram vocabulary (inline SVG in lessons) ----------
+/* ---------- Diagram vocabulary (inline SVG in notes) ----------
  * Shapes use semantic classes so every diagram follows the theme:
  *   dg-cell        plain box            dg-cell-dim   not yet processed
  *   dg-cell-a      accent (blue) group  dg-cell-b     highlight (amber): key, pivot
@@ -322,7 +322,7 @@ figure.diagram svg.dg {
 	background: var(--site-surface-2);
 }
 
-/* ---------- "Go deeper" boxes: optional extra detail in lessons ---------- */
+/* ---------- "Go deeper" boxes: optional extra detail in notes ---------- */
 .sl-markdown-content details.go-deeper {
 	border: 1px dashed var(--sl-color-gray-4);
 	border-radius: 0.6rem;
@@ -340,7 +340,7 @@ figure.diagram svg.dg {
 	margin-bottom: 0.75rem;
 }
 
-/* Lesson section headings that start with a number read as steps. */
+/* Note section headings that start with a number read as steps. */
 .sl-markdown-content h2 {
 	scroll-margin-top: 5rem;
 }

@@ -1,22 +1,16 @@
 ---
 title: The Eight Parts of Speech
-description: What a part of speech is, the eight word classes at a glance, and why the same word can belong to different classes.
+description: The eight word classes at a glance, and why the same word can belong to different classes.
 sidebar:
   label: "1. The eight parts of speech"
   order: 1
-lesson:
-  module: Foundations
-  outcomes:
-    - Name the eight parts of speech
-    - Identify the part of speech of each word in a simple sentence
-    - Explain why a word's class depends on its job, not its spelling
-  keyIdea: >-
-    A word's **part of speech** is the job it does in a sentence. There are eight: **noun, pronoun, verb, adjective, adverb, preposition, conjunction** and **interjection**. The same word can do different jobs, so always ask *what is this word doing here?*
 ---
 
-A **part of speech** is the class a word belongs to because of the job it does in a sentence.
+:::tip[In short]
+A word's **part of speech** is the job it does in a sentence. There are eight: **noun, pronoun, verb, adjective, adverb, preposition, conjunction** and **interjection**. The same word can do different jobs, so always ask *what is this word doing here?*
+:::
 
-## 1. The eight classes
+## The eight classes
 
 | Part of speech | Job | Examples |
 |---|---|---|
@@ -29,7 +23,7 @@ A **part of speech** is the class a word belongs to because of the job it does i
 | Conjunction | Joins words, phrases or clauses | *and, but, because, although* |
 | Interjection | Expresses sudden feeling | *oh, alas, wow, hurray* |
 
-## 2. One word, many jobs
+## One word, many jobs
 
 Class depends on use, not spelling:
 
@@ -38,16 +32,23 @@ Class depends on use, not spelling:
 - *He came **after** lunch.* (preposition)
 - *He came **after** we had left.* (conjunction)
 
-## Summary
+## Common mistakes
 
-- There are eight parts of speech.
-- Decide a word's class by the job it does in that sentence.
+- Deciding the class from the word alone. *Fast* is an adjective in *a fast car* but an adverb in *she runs fast*.
+- Calling every *-ly* word an adverb. *Friendly*, *lovely* and *lonely* are adjectives.
 
-## Check yourself
+## Practice
 
 <details>
 <summary>What part of speech is <em>fast</em> in "She runs fast"?</summary>
 
-An **adverb**: it tells us how she runs. In "a fast car" it is an adjective.
+An **adverb**: it tells us how she runs.
+
+</details>
+
+<details>
+<summary>What part of speech is <em>but</em> in "Everyone came but Rafi"?</summary>
+
+A **preposition**, meaning *except*. In "I called, but no one answered" it is a conjunction.
 
 </details>

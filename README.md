@@ -15,7 +15,7 @@ npm run dev
 
 ## Adding notes
 
-- Each course is a folder in `src/content/docs/<course>/`. Its `index.md` is the course overview.
+- Each course is a folder in `src/content/docs/<course>/`. Its `index.mdx` is the course overview, which lists the notes in the folder automatically.
 - Add a topic note as a new `.md` file in that folder. It appears in the sidebar automatically; set `sidebar.order` in its frontmatter to control position.
-- Give a note `lesson:` frontmatter (module, outcomes, keyIdea) to get the lesson header, the "Mark as done" footer and a place on the course roadmap. See `src/content/docs/parts-of-speech/` for an example.
+- Start each note with an `:::tip[In short]` box and end with **Common mistakes** and **Practice**. See `src/content/docs/parts-of-speech/` for an example.
 - The course list and sidebar groups live in `src/syllabus.mjs`.

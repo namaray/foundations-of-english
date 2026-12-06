@@ -6,18 +6,18 @@ sidebar:
   order: 0
 ---
 
-Every course in the sidebar opens with an **Overview** page: a short introduction, the topics it covers, and the standard textbooks. Courses written in the lesson format also show a **roadmap** of their lessons grouped into modules, with your progress.
+Every course in the sidebar opens with an **Overview** page: a short introduction, the list of its notes, the topics it covers, and the standard textbooks.
 
-Each lesson follows the same shape:
+Each note is a single page you can read top to bottom:
 
-- **Read first:** the lessons it builds on.
-- **By the end of this lesson you can:** what you should be able to do afterwards.
-- **Key idea:** the whole lesson in a few sentences. If you only have a minute, read this.
-- Numbered sections, each with examples, and optional **Go deeper** boxes.
-- **Summary** and **Check yourself** questions (click to reveal the answer).
-- **Mark lesson as done** at the bottom, which updates the course roadmap. Progress is saved in your browser only.
+- **In short:** the whole note in a few sentences. If you only have a minute, read this.
+- The rules, each with examples.
+- **Common mistakes:** the errors examiners look for.
+- **Practice:** questions with the answer hidden until you click.
 
-The site is being built course by course. [Parts of Speech](/parts-of-speech/) shows the lesson format; the other courses list their topics for now.
+Use **Previous** and **Next** at the bottom of each page to read a course in order, or search with <kbd>Ctrl</kbd> <kbd>K</kbd>.
+
+The site is being built course by course. [Parts of Speech](/parts-of-speech/) has a sample note; the other courses list their topics for now.
 
 ## A suggested study order
 
@@ -27,11 +27,11 @@ The site is being built course by course. [Parts of Speech](/parts-of-speech/) s
 4. **Speaking:** Pronunciation & Phonetics
 5. **Literature:** Literary Terms, History of English Literature
 
-## Writing a topic note
+## Writing a note
 
-Each note should answer four questions:
+Start with an **In short** box (`:::tip[In short]`), then answer four questions:
 
 - **What is it?** A precise definition in one or two sentences.
 - **How does it work?** The rule, with clear examples.
 - **Where do people go wrong?** Common errors and exceptions.
-- **How is it asked?** Typical exam questions.
+- **How is it asked?** Practice questions, with answers in `<details>` blocks.

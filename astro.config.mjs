@@ -45,7 +45,6 @@ export default defineConfig({
 			],
 			components: {
 				ThemeProvider: './src/components/ThemeProvider.astro',
-				PageTitle: './src/components/PageTitle.astro',
 				Pagination: './src/components/Pagination.astro',
 			},
 			sidebar,

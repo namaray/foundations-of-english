@@ -1,14 +1,9 @@
 ---
-// Replaces Starlight's Previous/Next links.
-// - Lesson pages get a lesson footer: "Mark as done", progress in the course,
-//   and Previous/Next lesson links.
-// - Other pages keep Previous/Next, but an "Overview" link names its course.
+// Replaces Starlight's Previous/Next links so an "Overview" link names its course.
 import { Icon } from '@astrojs/starlight/components';
-import { getCollection } from 'astro:content';
 import { syllabus } from '../syllabus.mjs';
-import { courseSlug } from '../lib/inline';
 
-const { pagination, entry, id } = Astro.locals.starlightRoute;
+const { pagination } = Astro.locals.starlightRoute;
 const courses = syllabus.flatMap((a) => a.courses);
 const courseTitle = (slug: string) => courses.find((c) => c.slug === slug)?.title ?? slug;
 
@@ -20,37 +15,9 @@ function label(link: { href: string; label: string } | undefined) {
 
 const prev = pagination.prev && { href: pagination.prev.href, label: label(pagination.prev) };
 const next = pagination.next && { href: pagination.next.href, label: label(pagination.next) };
-
-const lesson = entry.data.lesson;
-const course = courseSlug(id);
-const lessonIds = lesson
-	? (await getCollection('docs', (e) => e.id.startsWith(course + '/') && e.data.lesson)).map(
-			(e) => e.id,
-		)
-	: [];
 ---
 
-{
-	lesson && (
-		<section
-			class="lesson-done not-content"
-			data-id={id}
-			data-lessons={JSON.stringify(lessonIds)}
-			aria-label="Lesson progress"
-		>
-			<button type="button" class="done-btn" aria-pressed="false">
-				<span class="done-box" aria-hidden="true" />
-				<span class="done-text">Mark lesson as done</span>
-			</button>
-			<p class="done-progress">
-				<span class="done-count" />
-				<a href={`/${course}/`}>{courseTitle(course)} study path</a>
-			</p>
-		</section>
-	)
-}
-
-<nav class="pager print:hidden" aria-label={lesson ? 'Lessons' : 'Pages'}>
+<nav class="pager print:hidden" aria-label="Notes">
 	{
 		prev && (
 			<a href={prev.href} rel="prev">
@@ -75,87 +42,7 @@ const lessonIds = lesson
 	}
 </nav>
 
-<script>
-	import { isDone, setDone, countDone } from '../lib/progress';
-
-	for (const box of document.querySelectorAll<HTMLElement>('.lesson-done')) {
-		const id = box.dataset.id!;
-		const lessons: string[] = JSON.parse(box.dataset.lessons || '[]');
-		const btn = box.querySelector<HTMLButtonElement>('.done-btn')!;
-		const text = box.querySelector<HTMLElement>('.done-text')!;
-		const count = box.querySelector<HTMLElement>('.done-count')!;
-
-		const render = () => {
-			const done = isDone(id);
-			btn.setAttribute('aria-pressed', String(done));
-			text.textContent = done ? 'Lesson done' : 'Mark lesson as done';
-			count.textContent = `${countDone(lessons)} of ${lessons.length} lessons done · `;
-		};
-		btn.addEventListener('click', () => {
-			setDone(id, !isDone(id));
-			render();
-		});
-		render();
-	}
-</script>
-
 <style>
-	.lesson-done {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1rem;
-		padding: 1rem 1.1rem;
-		margin-bottom: 1rem;
-		border: 1px solid var(--sl-color-hairline-light);
-		border-radius: 0.6rem;
-		background: var(--site-surface-2);
-	}
-	.done-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		min-height: 44px;
-		padding: 0.5rem 1rem;
-		font: inherit;
-		font-weight: 700;
-		color: var(--sl-color-white);
-		background: var(--sl-color-black);
-		border: 2px solid var(--sl-color-gray-4);
-		border-radius: 0.5rem;
-		cursor: pointer;
-	}
-	.done-btn:hover {
-		border-color: var(--sl-color-accent);
-	}
-	.done-box {
-		width: 1.1rem;
-		height: 1.1rem;
-		border: 2px solid currentColor;
-		border-radius: 0.25rem;
-		display: inline-grid;
-		place-items: center;
-	}
-	.done-btn[aria-pressed='true'] {
-		background: var(--site-teal-soft);
-		border-color: var(--site-teal);
-		color: var(--site-teal);
-	}
-	.done-btn[aria-pressed='true'] .done-box::after {
-		content: '✓';
-		font-size: 0.85rem;
-		line-height: 1;
-	}
-	.done-progress {
-		margin: 0;
-		font-size: var(--sl-text-sm);
-		color: var(--sl-color-gray-3);
-	}
-	.done-progress a {
-		color: var(--sl-color-text-accent);
-	}
-
 	.pager {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));

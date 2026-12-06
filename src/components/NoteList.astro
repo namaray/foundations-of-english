@@ -1,0 +1,74 @@
+---
+// The list of notes in one course, for its overview page.
+// Every .md/.mdx file in the course folder (except the overview) is listed in
+// sidebar order, with its description, so adding a note updates this list.
+import { getCollection } from 'astro:content';
+
+interface Props {
+	course: string;
+}
+const { course } = Astro.props;
+
+const notes = (await getCollection('docs', (e) => e.id.startsWith(course + '/')))
+	.sort((a, b) => (a.data.sidebar.order ?? 99) - (b.data.sidebar.order ?? 99))
+	.map((e) => ({
+		title: e.data.sidebar.label?.replace(/^\d+\.\s*/, '') ?? e.data.title,
+		description: e.data.description,
+		href: `/${e.id}/`,
+	}));
+---
+
+{
+	notes.length > 0 ? (
+		<ol class="note-list not-content">
+			{notes.map((n) => (
+				<li>
+					<a href={n.href}>{n.title}</a>
+					{n.description && <p>{n.description}</p>}
+				</li>
+			))}
+		</ol>
+	) : (
+		<p class="note-list-empty">Notes for this course are on the way.</p>
+	)
+}
+
+<style>
+	.note-list {
+		list-style: none;
+		margin: 1rem 0 2rem;
+		padding: 0;
+		border-top: 1px solid var(--sl-color-hairline);
+		counter-reset: note;
+	}
+	.note-list li {
+		counter-increment: note;
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		column-gap: 0.5rem;
+		padding: 0.75rem 0.25rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.note-list li::before {
+		content: counter(note) '.';
+		grid-row: span 2;
+		color: var(--sl-color-gray-3);
+	}
+	.note-list a {
+		font-weight: 700;
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	.note-list a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	.note-list p {
+		margin: 0.15rem 0 0;
+		font-size: var(--sl-text-body-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.note-list-empty {
+		color: var(--sl-color-gray-3);
+	}
+</style>
