@@ -1,0 +1,89 @@
+---
+// The course picker on the home page: one card per course, grouped by area.
+import { getCollection } from 'astro:content';
+import { syllabus } from '../syllabus.mjs';
+
+const docs = await getCollection('docs');
+const overview = (slug: string) => docs.find((e) => e.id === slug);
+const noteCount = (slug: string) => docs.filter((e) => e.id.startsWith(slug + '/')).length;
+---
+
+<div class="course-picker not-content">
+	{
+		syllabus.map((area) => (
+			<section class="course-area">
+				<h2>{area.label}</h2>
+				<ul class="course-grid">
+					{area.courses.map((c) => {
+						const n = noteCount(c.slug);
+						return (
+							<li>
+								<a class="course-card" href={`/${c.slug}/`}>
+									<span class="course-title">{c.title}</span>
+									<span class="course-desc">{overview(c.slug)?.data.description}</span>
+									<span class="course-meta">
+										{n === 0 ? 'Topics only, notes coming' : `${n} ${n === 1 ? 'note' : 'notes'}`}
+									</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.course-area + .course-area {
+		margin-top: 2.25rem;
+	}
+	.course-area h2 {
+		margin: 0 0 0.85rem;
+		font-size: var(--sl-text-h4);
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.course-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+		gap: 1rem;
+	}
+	.course-card {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.1rem 1.2rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-top: 4px solid var(--sl-color-accent);
+		border-radius: 0.6rem;
+		background: var(--site-surface);
+		text-decoration: none;
+		transition: border-color 0.15s, transform 0.15s;
+	}
+	.course-card:hover {
+		border-color: var(--sl-color-accent);
+		transform: translateY(-2px);
+	}
+	.course-title {
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		line-height: 1.3;
+		color: var(--sl-color-white);
+	}
+	.course-desc {
+		flex: 1;
+		font-size: var(--sl-text-body-sm);
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+	.course-meta {
+		margin-top: 0.35rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

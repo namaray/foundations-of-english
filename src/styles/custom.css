@@ -355,3 +355,10 @@ figure.diagram svg.dg {
 		scroll-behavior: auto !important;
 	}
 }
+
+/* ---------- "All courses" link at the top of the sidebar ---------- */
+.sidebar-content a.all-courses-link {
+	font-weight: 700;
+	color: var(--sl-color-text-accent);
+	margin-bottom: 0.5rem;
+}

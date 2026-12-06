@@ -18,4 +18,4 @@ npm run dev
 - Each course is a folder in `src/content/docs/<course>/`. Its `index.mdx` is the course overview, which lists the notes in the folder automatically.
 - Add a topic note as a new `.md` file in that folder. It appears in the sidebar automatically; set `sidebar.order` in its frontmatter to control position.
 - Start each note with an `:::tip[In short]` box and end with **Common mistakes** and **Practice**. See `src/content/docs/parts-of-speech/` for an example.
-- The course list and sidebar groups live in `src/syllabus.mjs`.
+- The course list lives in `src/syllabus.mjs`. It drives the course cards on the home page and the sidebar; `src/routeData.ts` limits the sidebar to the current course.

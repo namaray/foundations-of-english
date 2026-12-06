@@ -6,7 +6,9 @@ sidebar:
   order: 0
 ---
 
-Every course in the sidebar opens with an **Overview** page: a short introduction, the list of its notes, the topics it covers, and the standard textbooks.
+Pick a course from the cards on the [home page](/). Inside a course, the sidebar shows only that course's notes; use **← All courses** at the top of the sidebar to switch.
+
+Every course opens with an **Overview** page: a short introduction, the list of its notes, the topics it covers, and the standard textbooks.
 
 Each note is a single page you can read top to bottom:
 
@@ -15,7 +17,7 @@ Each note is a single page you can read top to bottom:
 - **Common mistakes:** the errors examiners look for.
 - **Practice:** questions with the answer hidden until you click.
 
-Use **Previous** and **Next** at the bottom of each page to read a course in order, or search with <kbd>Ctrl</kbd> <kbd>K</kbd>.
+Use **Previous** and **Next** at the bottom of each page to read a course in order (they stay inside the course), or search the whole site with <kbd>Ctrl</kbd> <kbd>K</kbd>.
 
 The site is being built course by course. [Parts of Speech](/parts-of-speech/) has a sample note; the other courses list their topics for now.
 
