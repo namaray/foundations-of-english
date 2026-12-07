@@ -13,9 +13,8 @@ Every course opens with an **Overview** page: a short introduction, the list of 
 Each note is a single page you can read top to bottom:
 
 - **In short:** the whole note in a few sentences. If you only have a minute, read this.
-- The rules, each with examples.
-- **Common mistakes:** the errors examiners look for.
-- **Practice:** questions with the answer hidden until you click.
+- The explanation, written in plain paragraphs, with every key term in **bold** and examples throughout.
+- **Revision:** an organised summary at the end, with a key-terms table, summary tables of the main points, and **Test yourself** questions whose answers stay hidden until you click.
 
 Use **Previous** and **Next** at the bottom of each page to read a course in order (they stay inside the course), or search the whole site with <kbd>Ctrl</kbd> <kbd>K</kbd>.
 
@@ -32,9 +31,9 @@ The site is being built course by course. [Research Methodology](/research-metho
 
 ## Writing a note
 
-Start with an **In short** box (`:::tip[In short]`), then answer four questions:
+Start with an **In short** box (`:::tip[In short]`), explain the topic in paragraphs that answer four questions, and finish with a **Revision** section (key terms, summary tables, test-yourself questions):
 
 - **What is it?** A precise definition in one or two sentences.
 - **How does it work?** The rule, with clear examples.
 - **Where do people go wrong?** Common errors and exceptions.
-- **How is it asked?** Practice questions, with answers in `<details>` blocks.
+- **How is it asked?** Test-yourself questions, with answers in `<details>` blocks.
