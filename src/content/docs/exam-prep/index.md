@@ -19,7 +19,7 @@ Each note is a single page you can read top to bottom:
 
 Use **Previous** and **Next** at the bottom of each page to read a course in order (they stay inside the course), or search the whole site with <kbd>Ctrl</kbd> <kbd>K</kbd>.
 
-The site is being built course by course. [Parts of Speech](/parts-of-speech/) has a sample note; the other courses list their topics for now.
+The site is being built course by course. [Research Methodology](/research-methodology/) has a full set of notes and a cheat sheet; [Parts of Speech](/parts-of-speech/) has a sample note; the other courses list their topics for now.
 
 ## A suggested study order
 
@@ -28,6 +28,7 @@ The site is being built course by course. [Parts of Speech](/parts-of-speech/) h
 3. **Skills:** Reading Comprehension, Punctuation, Paragraphs & Essays, Letters & Reports
 4. **Speaking:** Pronunciation & Phonetics
 5. **Literature:** Literary Terms, History of English Literature
+6. **Research:** Research Methodology
 
 ## Writing a note
 

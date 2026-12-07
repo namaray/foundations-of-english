@@ -45,6 +45,10 @@ export const syllabus = [
 		],
 	},
 	{
+		label: 'Research',
+		courses: [{ slug: 'research-methodology', title: 'Research Methodology' }],
+	},
+	{
 		label: 'Exam & Interview Prep',
 		courses: [{ slug: 'exam-prep', title: 'Exam & Interview Prep' }],
 	},
