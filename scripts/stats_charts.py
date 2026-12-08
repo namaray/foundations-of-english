@@ -117,7 +117,7 @@ def bar(ident, title, cats, vals, caption, ymax, ystep, xlabel="", ylabel="Frequ
     return figure("".join(o), caption)
 
 
-def line(ident, title, cats, series, caption, ymin, ymax, ystep, xlabel="", ylabel="", legend=None):
+def line(ident, title, cats, series, caption, ymin, ymax, ystep, xlabel="", ylabel="", legend=None, point_labels=True):
     """series: [(class_index, label, values)]"""
     n = len(cats)
     ax = Axes(600, 300, -0.5, n - 0.5, ymin, ymax)
@@ -129,10 +129,83 @@ def line(ident, title, cats, series, caption, ymin, ymax, ystep, xlabel="", ylab
         o.append(f'<polyline class="ch-s{k}" points="{" ".join(f"{f(x)},{f(y)}" for x, y in pts)}"/>')
         for (x, y), v in zip(pts, vals):
             o.append(f'<circle class="ch-{k}" cx="{f(x)}" cy="{f(y)}" r="4.5"/>')
-            o.append(f'<text class="ch-small" x="{f(x)}" y="{f(y - 11)}" text-anchor="middle">{f(v)}</text>')
+            if point_labels:
+                o.append(f'<text class="ch-small" x="{f(x)}" y="{f(y - 11)}" text-anchor="middle">{f(v)}</text>')
     o.append("</svg>")
     leg = [(f"ch-{k}", lab) for k, lab, _ in series] if len(series) > 1 else None
     return figure("".join(o), caption, legend=leg)
+
+
+def hbar(ident, title, cats, vals, caption, xmax, xstep, xlabel="", ylabel="", stacked_series=None):
+    """Horizontal bars. If stacked_series=[(k,label,vals)], draws sub-divided horizontal bars."""
+    n = len(cats)
+    w, h = 600, 60 + n * 46
+    L, R, T, B = 110, w - 24, 16, h - 44
+    X = lambda v: L + v / xmax * (R - L)
+    o = [svg_open(w, h, ident, title)]
+    t = 0
+    while t <= xmax + 1e-9:
+        o.append(f'<line class="ch-grid" x1="{f(X(t))}" y1="{T}" x2="{f(X(t))}" y2="{B}"/>')
+        o.append(f'<text class="ch-small" x="{f(X(t))}" y="{B + 18}" text-anchor="middle">{f(t)}</text>')
+        t += xstep
+    o.append(f'<path class="ch-axis" d="M{L},{T - 6} L{L},{B} L{R + 6},{B}"/>')
+    band = (B - T) / n
+    bh = band * 0.56
+    for i, c in enumerate(cats):
+        yc = T + band * (i + 0.5)
+        o.append(f'<text class="ch-small" x="{L - 8}" y="{f(yc)}" text-anchor="end">{escape(str(c))}</text>')
+        if stacked_series:
+            acc = 0
+            for k, lab, vs in stacked_series:
+                v = vs[i]
+                o.append(f'<rect class="ch-{k}" x="{f(X(acc))}" y="{f(yc - bh / 2)}" width="{f(X(acc + v) - X(acc))}" height="{f(bh)}"/>')
+                if X(acc + v) - X(acc) > 22:
+                    o.append(f'<text class="ch-lbl" x="{f((X(acc) + X(acc + v)) / 2)}" y="{f(yc)}" text-anchor="middle">{f(v)}</text>')
+                acc += v
+            o.append(f'<text class="ch-small" x="{f(X(acc) + 6)}" y="{f(yc)}">{f(acc)}</text>')
+        else:
+            v = vals[i]
+            o.append(f'<rect class="ch-{i % 6 + 1}" x="{L}" y="{f(yc - bh / 2)}" width="{f(X(v) - L)}" height="{f(bh)}" rx="2"/>')
+            o.append(f'<text class="ch-small" x="{f(X(v) + 6)}" y="{f(yc)}">{f(v)}</text>')
+    if xlabel:
+        o.append(f'<text class="dg-t-muted" x="{f((L + R) / 2)}" y="{h - 6}" text-anchor="middle">{escape(xlabel)}</text>')
+    if ylabel:
+        o.append(f'<text class="dg-t-muted" transform="translate(14,{f((T + B) / 2)}) rotate(-90)" text-anchor="middle">{escape(ylabel)}</text>')
+    o.append("</svg>")
+    leg = [(f"ch-{k}", lab) for k, lab, _ in stacked_series] if stacked_series else None
+    return figure("".join(o), caption, legend=leg)
+
+
+def multibar(ident, title, cats, series, caption, ymax, ystep, xlabel="", ylabel="", stacked=False):
+    """Vertical multiple (grouped) bars, or sub-divided (stacked) bars if stacked=True."""
+    n = len(cats)
+    ax = Axes(600, 300, 0, n, 0, ymax)
+    o = [svg_open(600, 300, ident, title), ax.frame([i * ystep for i in range(int(ymax / ystep) + 1)], xlabel=xlabel, ylabel=ylabel)]
+    band = (ax.R - ax.L) / n
+    for i, c in enumerate(cats):
+        x0 = ax.L + band * i
+        o.append(f'<text class="ch-small" x="{f(x0 + band / 2)}" y="{ax.B + 18}" text-anchor="middle">{escape(str(c))}</text>')
+        if stacked:
+            bw = band * 0.5
+            acc = 0
+            for k, lab, vs in series:
+                v = vs[i]
+                o.append(f'<rect class="ch-{k}" x="{f(x0 + band / 2 - bw / 2)}" y="{f(ax.Y(acc + v))}" width="{f(bw)}" height="{f(ax.Y(acc) - ax.Y(acc + v))}"/>')
+                if ax.Y(acc) - ax.Y(acc + v) > 16:
+                    o.append(f'<text class="ch-lbl" x="{f(x0 + band / 2)}" y="{f((ax.Y(acc) + ax.Y(acc + v)) / 2)}" text-anchor="middle">{f(v)}</text>')
+                acc += v
+            o.append(f'<text class="ch-small" x="{f(x0 + band / 2)}" y="{f(ax.Y(acc) - 9)}" text-anchor="middle">{f(acc)}</text>')
+        else:
+            m = len(series)
+            bw = band * 0.78 / m
+            start = x0 + band * 0.11
+            for j, (k, lab, vs) in enumerate(series):
+                v = vs[i]
+                bx = start + j * bw
+                o.append(f'<rect class="ch-{k}" x="{f(bx)}" y="{f(ax.Y(v))}" width="{f(bw - 2)}" height="{f(ax.B - ax.Y(v))}" rx="1.5"/>')
+                o.append(f'<text class="ch-small" x="{f(bx + (bw - 2) / 2)}" y="{f(ax.Y(v) - 7)}" text-anchor="middle">{f(v)}</text>')
+    o.append("</svg>")
+    return figure("".join(o), caption, legend=[(f"ch-{k}", lab) for k, lab, _ in series])
 
 
 def histogram(ident, title, bounds, freqs, caption, ymax, ystep, xlabel, ylabel="Frequency",
@@ -358,6 +431,27 @@ CHARTS["s3-ogive"] = ogive("s3og", "Reading the median and quartiles from an ogi
 CHARTS["s3-mode"] = histogram("s3mode", "Locating the mode from the histogram", [9.5, 14.5, 19.5, 24.5, 29.5, 34.5, 39.5], [3, 4, 5, 6, 7, 5],
                               "Mode from the histogram: the crossing lines in the modal bar (29.5–34.5) drop onto Mo ≈ 31.17.",
                               8, 1, "Marks, class boundaries", mode_build=4)
+
+# ---------- Lecture note 2: bar diagrams and line graphs ----------
+CHARTS["s2-vbar"] = bar("s2vbar", "Vertical bar graph of favourite colours", ["Blue", "Red", "Green", "Purple", "Other"], [6, 9, 2, 3, 6],
+                        "Vertical bar graph (column diagram): students' favourite colours, with categories on the X-axis.", 12, 2, "Colour", "Frequency")
+CHARTS["s2-hbar"] = hbar("s2hbar", "Horizontal bar graph of favourite colours", ["Green", "Blue", "Yellow", "Red"], [15, 20, 5, 10],
+                         "Horizontal bar graph: categories on the Y-axis, values on the X-axis.", 25, 5, "Number of students", "Colour")
+bcom = ["A", "B", "C", "D"]
+shifts = [(1, "Morning shift", [12, 17, 25, 28]), (3, "Night shift", [28, 8, 12, 20])]
+CHARTS["s2-subbar"] = multibar("s2subbar", "Sub-divided bar diagram of B.Com students", bcom, shifts,
+                               "Sub-divided (component) bar diagram: each section's bar is split into morning and night shifts; the bar's full height is the section total.",
+                               60, 10, "Section", "No. of students", stacked=True)
+CHARTS["s2-subhbar"] = hbar("s2subhbar", "Horizontal sub-divided bar diagram", bcom, None,
+                            "The same data as a horizontal sub-divided bar diagram.", 50, 10, "No. of students", "Section", stacked_series=shifts)
+CHARTS["s2-multibar"] = multibar("s2multibar", "Multiple bar diagram of B.Com students", bcom, shifts,
+                                 "Multiple bar diagram: the morning and night bars stand side by side for each section, so the two shifts are easy to compare.",
+                                 35, 5, "Section", "No. of students")
+CHARTS["s2-multiline"] = line("s2mline", "Exports of companies X, Y and Z", ["1993", "1994", "1995", "1996", "1997", "1998", "1999"],
+                              [(1, "Company X", [30, 60, 40, 70, 100, 50, 120]), (6, "Company Y", [80, 40, 60, 60, 80, 97, 140]),
+                               (5, "Company Z", [60, 90, 120, 90, 60, 80, 100])],
+                              "Multiple line graph: exports (Rs crores) of three companies on the same axes, with a legend to tell the lines apart.",
+                              0, 150, 25, "Years", "Amount (Rs crores)", point_labels=False)
 
 
 def render(src, dst):
