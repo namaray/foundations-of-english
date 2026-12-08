@@ -28,3 +28,6 @@ pnpm-debug.log*
 *.pdf
 *.epub
 *.docx
+
+# python bytecode
+__pycache__/
