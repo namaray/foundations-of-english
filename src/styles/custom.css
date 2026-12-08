@@ -153,6 +153,16 @@ body {
 	background: var(--sl-color-gray-7);
 }
 
+/* ---------- Math ---------- */
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: 0.35rem;
+}
+.katex {
+	font-size: 1.08em;
+}
+
 /* ---------- Topic checklists on course overview pages ---------- */
 .sl-markdown-content ul.contains-task-list {
 	list-style: none;
@@ -362,3 +372,50 @@ figure.diagram svg.dg {
 	color: var(--sl-color-text-accent);
 	margin-bottom: 0.5rem;
 }
+
+/* ---------- Statistical charts (pie, bar, line, histogram, ogive) ----------
+ * A six-colour categorical palette that works in both themes.
+ * ch-1 … ch-6 colour a slice, bar or line; ch-lbl is text placed on a fill.
+ */
+:root {
+	--ch-1: #7d9bff;
+	--ch-2: #3fd0ca;
+	--ch-3: #ffb35c;
+	--ch-4: #ff7a8a;
+	--ch-5: #c39bff;
+	--ch-6: #9bd46a;
+	--ch-on-fill: #13161d;
+}
+:root[data-theme='light'] {
+	--ch-1: #3451d1;
+	--ch-2: #0a7a76;
+	--ch-3: #b35c00;
+	--ch-4: #c0304a;
+	--ch-5: #7044b8;
+	--ch-6: #3f7d1c;
+	--ch-on-fill: #ffffff;
+}
+.dg .ch-1 { fill: var(--ch-1); }
+.dg .ch-2 { fill: var(--ch-2); }
+.dg .ch-3 { fill: var(--ch-3); }
+.dg .ch-4 { fill: var(--ch-4); }
+.dg .ch-5 { fill: var(--ch-5); }
+.dg .ch-6 { fill: var(--ch-6); }
+.dg .ch-s1 { stroke: var(--ch-1); fill: none; stroke-width: 2.5; }
+.dg .ch-s2 { stroke: var(--ch-2); fill: none; stroke-width: 2.5; }
+.dg .ch-s3 { stroke: var(--ch-3); fill: none; stroke-width: 2.5; }
+.dg .ch-s4 { stroke: var(--ch-4); fill: none; stroke-width: 2.5; }
+.dg .ch-slice { stroke: var(--site-surface); stroke-width: 2; }
+.dg .ch-bar { fill: color-mix(in srgb, var(--ch-1) 22%, var(--site-surface)); stroke: var(--ch-1); stroke-width: 1.5; }
+.dg .ch-grid { stroke: var(--sl-color-hairline-light); stroke-width: 1; }
+.dg .ch-axis { stroke: var(--sl-color-gray-3); stroke-width: 1.5; fill: none; }
+.dg .ch-read { stroke: var(--site-red); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.dg text.ch-lbl { fill: var(--ch-on-fill); font-weight: 700; font-size: 13px; }
+.dg text.ch-small { font-size: 12px; fill: var(--sl-color-gray-2); }
+.dg text.ch-red { fill: var(--site-red); font-weight: 700; font-size: 13px; }
+.dg-swatch.ch-1 { border-color: var(--ch-1); background: var(--ch-1); }
+.dg-swatch.ch-2 { border-color: var(--ch-2); background: var(--ch-2); }
+.dg-swatch.ch-3 { border-color: var(--ch-3); background: var(--ch-3); }
+.dg-swatch.ch-4 { border-color: var(--ch-4); background: var(--ch-4); }
+.dg-swatch.ch-5 { border-color: var(--ch-5); background: var(--ch-5); }
+.dg-swatch.ch-6 { border-color: var(--ch-6); background: var(--ch-6); }

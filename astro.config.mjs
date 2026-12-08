@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import { syllabus } from './src/syllabus.mjs';
 
 const REPO = 'https://github.com/namaray/foundations-of-english';
@@ -18,6 +20,10 @@ const sidebar = syllabus
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://foundations-of-english.vercel.app',
+	markdown: {
+		remarkPlugins: [remarkMath],
+		rehypePlugins: [rehypeKatex],
+	},
 	integrations: [
 		starlight({
 			title: 'Foundations of English by Namare',
@@ -29,6 +35,7 @@ export default defineConfig({
 			customCss: [
 				'@fontsource-variable/atkinson-hyperlegible-next',
 				'@fontsource-variable/jetbrains-mono',
+				'katex/dist/katex.min.css',
 				'./src/styles/custom.css',
 			],
 			components: {
