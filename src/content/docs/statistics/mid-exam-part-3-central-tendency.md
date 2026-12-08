@@ -2,8 +2,8 @@
 title: "Mid Exam Solutions, Part 3: Measures of Central Tendency (Q14–22)"
 description: Solved sample questions 14–22 for the statistics mid exam, covering arithmetic mean, weighted mean, median, mode and quartiles for raw, discrete and grouped data, locating the median and mode graphically, and the nature (skewness) of a distribution.
 sidebar:
-  label: "3. Solutions: Q14–22 (averages)"
-  order: 3
+  label: "6. Mid-exam solutions: Q14–22"
+  order: 13
 ---
 
 :::tip[Key formulas for this part]

@@ -2,8 +2,8 @@
 title: "Mid Exam Solutions, Part 1: Basics (Q1–4)"
 description: Solved sample questions for the statistics mid exam, questions 1–4 (multiple choice, true or false, differences between key terms, and the origin and scope of statistics), plus extra likely questions.
 sidebar:
-  label: "1. Solutions: Q1–4 (basics)"
-  order: 1
+  label: "4. Mid-exam solutions: Q1–4"
+  order: 11
 ---
 
 :::tip[How to use these solutions]

@@ -184,14 +184,17 @@ def histogram(ident, title, bounds, freqs, caption, ymax, ystep, xlabel, ylabel=
     return figure("".join(o), caption, legend=leg)
 
 
-def ogive(ident, title, pts, caption, ymax, ystep, xlabel, xticks, readings=(), ylabel="Cumulative frequency"):
+def ogive(ident, title, pts, caption, ymax, ystep, xlabel, xticks, readings=(), ylabel="Cumulative frequency", straight=False):
     """pts: [(upper boundary, cf)]; readings: [(cf, x, label)] dashed read-off lines."""
     lo, hi = pts[0][0], pts[-1][0]
     ax = Axes(600, 320, lo, hi + (hi - lo) * 0.03, 0, ymax)
     o = [svg_open(600, 320, ident, title),
          ax.frame([i * ystep for i in range(int(ymax / ystep) + 1)], xticks=xticks, xlabel=xlabel, ylabel=ylabel)]
     P = [(ax.X(x), ax.Y(y)) for x, y in pts]
-    o.append(f'<path class="ch-s1" d="{smooth(P)}"/>')
+    if straight:
+        o.append(f'<polyline class="ch-s1" points="{" ".join(f"{f(x)},{f(y)}" for x, y in P)}"/>')
+    else:
+        o.append(f'<path class="ch-s1" d="{smooth(P)}"/>')
     for (x, y), (vx, vy) in zip(P, pts):
         o.append(f'<circle class="ch-1" cx="{f(x)}" cy="{f(y)}" r="4"/>')
         if vy == 0:
@@ -311,6 +314,50 @@ CHARTS["q22-skew"] = skew("q22sk", "Negatively skewed curve", "negative", "Mean 
 CHARTS["sym"] = skew("symsk", "Symmetric curve", "symmetric", "Symmetric: mean = median = mode.")
 CHARTS["pos"] = skew("possk", "Positively skewed curve", "positive", "Positively skewed: mode < median < mean.")
 CHARTS["neg"] = skew("negsk", "Negatively skewed curve", "negative", "Negatively skewed: mean < median < mode.")
+
+
+# ---------- Lecture note 2: frequency distribution and graphs ----------
+CHARTS["s2-pie"] = pie("s2pie", "Pie chart of daily activities", [("Sleeping", 34), ("School", 25), ("TV", 8), ("Playing", 8), ("Music", 25)],
+                       "Pie diagram in percentages: each slice = value ÷ total × 100%.")
+CHARTS["s2-line"] = line("s2line", "Annual profit percentage 1995–2000", ["1995", "1996", "1997", "1998", "1999", "2000"],
+                         [(5, "% profit", [40, 55, 45, 65, 70, 60])], "Simple line graph (historigram): time on the X-axis, values on the Y-axis.",
+                         30, 80, 10, "Years", "% Profit")
+mk_b = [30, 40, 50, 60, 70, 80, 90]
+mk_f = [12, 18, 25, 15, 10, 8]
+CHARTS["s2-hist"] = histogram("s2hist", "Histogram of marks", mk_b, mk_f, "Histogram of marks (N = 88): rectangles on the class intervals, with no gaps.",
+                              30, 5, "Marks")
+CHARTS["s2-unequal"] = histogram("s2uneq", "Histogram with unequal classes", [0, 10, 20, 30, 40, 70, 80, 100], [20, 32, 8, 2, 20, 35, 5],
+                                 "Unequal classes: 40–70 is drawn at height 20 (not 60) and 80–100 at height 5 (not 10), so each area matches its frequency.",
+                                 40, 5, "Class intervals", xlim=(0, 105))
+CHARTS["s2-poly"] = histogram("s2poly", "Frequency polygon and curve of marks", mk_b, mk_f,
+                              "Frequency polygon (midpoints joined, closed at 25 and 95) and the smooth frequency curve.",
+                              30, 5, "Marks", polygon=True, curve=True)
+CHARTS["s2-ogive"] = ogive("s2og", "Ogive of weights", list(zip([19.5, 29.5, 39.5, 49.5, 59.5, 69.5, 79.5], [0, 10, 28, 50, 75, 91, 100])),
+                           "Ogive of 100 students' weights: C.F. plotted against upper class boundaries.", 100, 10,
+                           "Weight (kg), upper class boundaries", [19.5, 29.5, 39.5, 49.5, 59.5, 69.5, 79.5])
+ex_cls = ["65–84", "85–104", "105–124", "125–144", "145–164", "165–184", "185–204"]
+ex_f = [9, 10, 17, 10, 5, 4, 5]
+ex_b = [64.5, 84.5, 104.5, 124.5, 144.5, 164.5, 184.5, 204.5]
+ex_cf = [0, 9, 19, 36, 46, 51, 55, 60]
+CHARTS["ex-pie"] = pie("expie", "Pie diagram of weights", list(zip(ex_cls, ex_f)), "Pie diagram of the weights (N = 60), in percentages.")
+CHARTS["ex-bar"] = bar("exbar", "Bar diagram of weights", ex_cls, ex_f, "Bar diagram: one separate bar per class.", 18, 2, "Weight (g)", "Frequency")
+CHARTS["ex-hist"] = histogram("exhist", "Histogram, frequency polygon and curve of weights", ex_b, ex_f,
+                              "Histogram on the class boundaries, with the frequency polygon (closed at 54.5 and 214.5) and frequency curve.",
+                              18, 2, "Weight (g), class boundaries", polygon=True, curve=True)
+CHARTS["ex-ogive"] = ogive("exog", "Ogive of weights", list(zip(ex_b, ex_cf)), "Ogive: C.F. against upper boundaries, joined smoothly.",
+                           60, 10, "Weight (g), upper class boundaries", ex_b)
+CHARTS["ex-cfpoly"] = ogive("excfp", "Cumulative frequency polygon of weights", list(zip(ex_b, ex_cf)),
+                            "Cumulative frequency polygon: the same points joined with straight lines.", 60, 10,
+                            "Weight (g), upper class boundaries", ex_b, straight=True)
+
+# ---------- Lecture note 3: central tendency ----------
+CHARTS["s3-ogive"] = ogive("s3og", "Reading the median and quartiles from an ogive", list(zip([9.5, 14.5, 19.5, 24.5, 29.5, 34.5, 39.5], [0, 3, 7, 13, 18, 25, 30])),
+                           "Ogive of the grouped marks (drawn with straight segments). Across from N/4 = 7.5, N/2 = 15 and 3N/4 = 22.5, then down: Q1 ≈ 19.92, Me = 26.5, Q3 ≈ 32.71.",
+                           30, 5, "Marks, upper class boundaries", [9.5, 14.5, 19.5, 24.5, 29.5, 34.5, 39.5],
+                           readings=[(7.5, 19.92, "Q1"), (15, 26.5, "Me"), (22.5, 32.71, "Q3")], straight=True)
+CHARTS["s3-mode"] = histogram("s3mode", "Locating the mode from the histogram", [9.5, 14.5, 19.5, 24.5, 29.5, 34.5, 39.5], [3, 4, 5, 6, 7, 5],
+                              "Mode from the histogram: the crossing lines in the modal bar (29.5–34.5) drop onto Mo ≈ 31.17.",
+                              8, 1, "Marks, class boundaries", mode_build=4)
 
 
 def render(src, dst):

@@ -2,8 +2,8 @@
 title: "Mid Exam Solutions, Part 2: Frequency Distributions and Graphs (Q5–13)"
 description: Solved sample questions 5–13 for the statistics mid exam, covering class limits, boundaries, cumulative frequency, pie charts, bar and line graphs, histograms, frequency polygons, ogives and reading graphs.
 sidebar:
-  label: "2. Solutions: Q5–13 (tables & graphs)"
-  order: 2
+  label: "5. Mid-exam solutions: Q5–13"
+  order: 12
 ---
 
 :::tip[Key formulas for this part]

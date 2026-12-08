@@ -2,8 +2,8 @@
 title: "Mid Exam Solutions, Part 4: Reading Graphs (Q23–24)"
 description: Solved sample questions 23–24 for the statistics mid exam, reading a line graph of company incomes (ratios, profit and expenditure, average income percentages) and a bar graph of toy spending.
 sidebar:
-  label: "4. Solutions: Q23–24 (reading graphs)"
-  order: 4
+  label: "7. Mid-exam solutions: Q23–24"
+  order: 14
 ---
 
 :::tip[Key formulas for this part]
